@@ -4,6 +4,10 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-22",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "www.alphaministriesinternational.org", "custom_domain": true },
+    { "pattern": "alphaministriesinternational.org", "custom_domain": true }
+  ],
   // Templates and browser files are bundled into the Worker as text.
   "rules": [{ "type": "Text", "globs": ["**/*.html", "**/static/*.js", "**/static/*.css", "**/static/*.svg"], "fallthrough": false }],
   "d1_databases": [
