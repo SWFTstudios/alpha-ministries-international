@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alpha-ministries",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.alphaministriesinternational.org", "custom_domain": true },
+    { "pattern": "alphaministriesinternational.org", "custom_domain": true }
+  ],
+  // Templates and browser files are bundled into the Worker as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/static/*.js", "**/static/*.css", "**/static/*.svg"], "fallthrough": false }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "alpha-ministries", "database_id": "9116fb41-ee1b-415a-b8c5-721d73e9268a", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "alpha-ministries-media" }],
+  "ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["website@alphaministriesinternational.org"] }],
+  "vars": {
+    "CANONICAL_HOST": "www.alphaministriesinternational.org",
+    "ALERT_FROM": "website@alphaministriesinternational.org",
+    "ALERT_TO": "office@alphaministriesinternational.org"
+  },
+  // ALERT_BCC is a secret because this repository is public.
+  "secrets": { "required": ["ALERT_BCC"] },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars*
+# CMS exports, crawls and form data contain personal details about children and
+# donors. This repository is public: never commit them.
+/data/
+
