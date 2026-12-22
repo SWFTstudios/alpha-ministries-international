@@ -1,3 +1,5 @@
+import { buildAlert, sendAlert } from "./alerts.ts";
+
 /** Forms the site accepts, with the fields that must be filled in. */
 const FORMS: Record<string, string[]> = {
   "Email Form": ["Newsletter Email 2"],
@@ -11,7 +13,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const reply = (status: number, body: Record<string, unknown>) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-export async function handleForm(request: Request, env: Env): Promise<Response> {
+export async function handleForm(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== "POST") return reply(405, { error: "Method not allowed" });
   const url = new URL(request.url);
   if (request.headers.get("Origin") !== url.origin) return reply(403, { error: "Forbidden" });
@@ -42,8 +44,11 @@ export async function handleForm(request: Request, env: Env): Promise<Response> 
   const badEmail = Object.entries(clean).some(([name, value]) => name.includes("Email") && value && !EMAIL.test(value));
   if (badEmail) return reply(400, { error: "Invalid email address" });
 
+  const id = crypto.randomUUID();
+  const from = typeof page === "string" ? page.slice(0, 300) : "";
   await env.DB.prepare("INSERT INTO form_submissions (id, form, page, data) VALUES (?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), form, typeof page === "string" ? page.slice(0, 300) : "", JSON.stringify(clean))
+    .bind(id, form, from, JSON.stringify(clean))
     .run();
+  ctx.waitUntil(sendAlert(env, id, buildAlert(form, from, clean)));
   return reply(200, { ok: true });
 }

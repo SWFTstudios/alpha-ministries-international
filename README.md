@@ -31,6 +31,8 @@ npm run deploy
 
 ## Everyday tasks
 
+New form submissions are emailed to `ALERT_TO` in `wrangler.jsonc`, with a blind copy to the `ALERT_BCC` secret (`npx wrangler secret put ALERT_BCC`). Replying to an alert answers the person who filled in the form.
+
 Read recent form submissions:
 
 ```sh

@@ -15,6 +15,13 @@
   ],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "alpha-ministries-media" }],
   "ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }],
-  "vars": { "CANONICAL_HOST": "www.alphaministriesinternational.org" },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["website@alphaministriesinternational.org"] }],
+  "vars": {
+    "CANONICAL_HOST": "www.alphaministriesinternational.org",
+    "ALERT_FROM": "website@alphaministriesinternational.org",
+    "ALERT_TO": "office@alphaministriesinternational.org"
+  },
+  // ALERT_BCC is a secret because this repository is public.
+  "secrets": { "required": ["ALERT_BCC"] },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

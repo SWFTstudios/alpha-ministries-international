@@ -22,7 +22,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     url.hostname = env.CANONICAL_HOST;
     return Response.redirect(url.href, 301);
   }
-  if (url.pathname === "/api/forms") return handleForm(request, env);
+  if (url.pathname === "/api/forms") return handleForm(request, env, ctx);
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
