@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es2025", "module": "esnext", "moduleResolution": "bundler", "lib": ["es2025"],
+    "strict": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true,
+    "types": []
+  },
+  "include": ["src", "worker-configuration.d.ts"]
+}
